@@ -1,0 +1,699 @@
+/* A map can be read immediately. Keep its controls at the edges of the world. */
+.world.waterfront-overview {
+  background: #bfdaea url("/sky-chart.svg") center / cover no-repeat;
+  --shore-ink: #1c423a;
+  --chart-paper: #fff9e9;
+}
+.world.waterfront-overview .land {
+  background: transparent;
+}
+.world .brand-type {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.02;
+}
+.brand-type small {
+  font:
+    650 9px/1.3 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #b9d8bd;
+}
+.waterfront-overview header .brand-type small {
+  color: #597567;
+}
+.world.waterfront-overview header .brand,
+.world.waterfront-overview header .search,
+.world.waterfront-overview .actions .avatar,
+.world.waterfront-overview .guide-tab {
+  border: 1px solid #839e8c99;
+  background: #fff9e9f5;
+  color: #1f443c;
+  border-radius: 10px;
+  box-shadow: 0 3px 11px #1e56552a;
+}
+.world.waterfront-overview header .brand {
+  padding: 8px 13px;
+  gap: 10px;
+  min-height: 43px;
+  font:
+    800 21px/1 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.world.waterfront-overview .brand-mark {
+  width: 19px;
+  height: 21px;
+  transform: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+  background: conic-gradient(
+    from 60deg at 50% 49%,
+    #547a51 0 120deg,
+    #9dbd75 120deg 240deg,
+    #dddc9e 240deg 360deg
+  );
+}
+.world.waterfront-overview header .search {
+  font-weight: 650;
+  padding: 8px 13px;
+}
+.world.waterfront-overview header .room-count {
+  background: #1b453d;
+  color: #f8f3cf;
+  border: 1px solid #578374;
+}
+.world.waterfront-overview .actions .primary {
+  background: #f1c169;
+  color: #333d2c;
+  border-color: #a48c57;
+}
+.waterfront-welcome {
+  position: absolute;
+  z-index: 8;
+  left: max(24px, env(safe-area-inset-left));
+  top: 86px;
+  max-width: 470px;
+  color: #183e38;
+  pointer-events: none;
+  animation: shore-arrive 0.55s ease-out both;
+}
+.waterfront-welcome h1 {
+  font:
+    780 clamp(28px, 3.1vw, 47px)/1.02 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.058em;
+  margin: 0;
+  text-shadow: 0 1px 0 #eff8dc60;
+}
+.waterfront-welcome h1 span {
+  color: #a36c33;
+}
+.waterfront-welcome p {
+  margin: 7px 0 11px;
+  font:
+    550 13px/1.45 "DM Sans Variable",
+    sans-serif;
+  color: #2d574b;
+  max-width: 420px;
+}
+.world .walk-city {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #759d85;
+  background: #fbf5deeb;
+  color: #23483d;
+  font-weight: 720;
+  font-size: 12px;
+  border-radius: 7px;
+  box-shadow: 0 2px 4px #1b57551a;
+}
+.waterfront-overview .world-people {
+  z-index: 3;
+}
+.world.waterfront-overview .world-people .island-name,
+.world.waterfront-overview .center-anchor button {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  border: 1px solid #759283;
+  border-radius: 6px;
+  background: #fff9e9f7;
+  color: #23473e;
+  box-shadow: 0 2px 5px #254f4b38;
+  min-height: 24px;
+  padding: 3px 8px;
+  font:
+    740 11px/1.05 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0;
+}
+.world.waterfront-overview .world-people .island-name::before,
+.world.waterfront-overview .center-anchor button::before {
+  content: "";
+  position: absolute;
+  inset: -7px -1px;
+}
+.world.waterfront-overview .world-people .island-name::after,
+.world.waterfront-overview .center-anchor button::after {
+  display: none;
+}
+.island-swatch,
+.postcard-category i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--island-color, #38795e);
+  box-shadow: inset 0 0 0 1px #0002;
+  flex-shrink: 0;
+}
+.world.waterfront-overview .person-anchor[data-active] .island-name,
+.world.waterfront-overview .person-anchor.speaking .island-name,
+.world.waterfront-overview .island-name:focus-visible {
+  background: color-mix(in srgb, var(--island-color) 22%, #fff9e9);
+  border-color: var(--island-color);
+  color: #17372f;
+  z-index: 2;
+}
+.world.waterfront-overview .person-anchor[data-active] .island-swatch,
+.world.waterfront-overview .person-anchor.speaking .island-swatch {
+  background: var(--island-color);
+}
+.waterfront-overview .survey-pin button {
+  transform: translate(-50%, -50%);
+  border: 1px solid #789181;
+  border-radius: 6px;
+  min-height: 25px;
+  font:
+    700 11px/1.1 "DM Sans Variable",
+    sans-serif;
+  background: #fff9e9;
+  color: #23473e;
+}
+.waterfront-overview .survey-pin button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--island-color) 23%, #fff9e9);
+  border-color: var(--island-color);
+  box-shadow: 0 0 0 1px var(--island-color);
+}
+.world .world-people button:focus-visible {
+  outline: 3px solid #163b31;
+  outline-offset: 2px;
+}
+.sheet .island-result {
+  border-inline-start: 4px solid var(--island-color);
+}
+.world .district-ui .directory-title {
+  border-inline-start-color: var(--island-light);
+}
+.waterfront-overview .scene > button.label {
+  min-height: 24px;
+  pointer-events: auto;
+}
+.waterfront-overview .survey-pin button:before {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+.world.waterfront-overview .center-anchor button {
+  background: #254c40;
+  color: #fff4cf;
+  border-color: #789374;
+}
+.map-lead {
+  height: 1px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  background: #42695799;
+  pointer-events: none;
+}
+.world.waterfront-overview nav,
+.world.waterfront-overview aside {
+  background: #193f38ee;
+  border: 1px solid #9ab4a0;
+  box-shadow: 0 5px 15px #1f4c4526;
+  border-radius: 10px;
+}
+.world.waterfront-overview nav button:first-child {
+  background: #43664d;
+  color: #fff4ce;
+}
+.world.waterfront-overview .world-loading {
+  inset: auto auto 82px 50%;
+  transform: translateX(-50%);
+  height: auto;
+  width: max-content;
+  max-width: 90vw;
+  border-radius: 12px;
+  z-index: 4;
+  box-shadow: none;
+  background: #fff8e2e3;
+  color: #365446;
+  padding: 7px 13px;
+  gap: 8px;
+  flex-direction: row;
+  pointer-events: none;
+}
+.world.waterfront-overview .world-loading .brand-mark {
+  width: 12px;
+  height: 12px;
+}
+.island-postcard {
+  position: absolute;
+  z-index: 14;
+  bottom: 90px;
+  left: 22px;
+  width: 320px;
+  padding: 15px 16px 12px;
+  background: #fff9ed;
+  color: #244338;
+  border: 1px solid #8c9e88;
+  border-top: 4px solid var(--island-color);
+  border-radius: 13px;
+  box-shadow: 0 8px 32px #244f4136;
+  animation: shore-arrive 0.25s ease-out both;
+  max-height: calc(100% - 184px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.postcard-head,
+.postcard-actions,
+.postcard-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.postcard-head {
+  justify-content: space-between;
+}
+.postcard-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #586359;
+  font-size: 11px;
+  font-weight: 700;
+}
+.world .island-postcard .postcard-close {
+  border: 0;
+  background: transparent;
+  color: #4d5f51;
+  min-height: 28px;
+  width: 28px;
+  padding: 4px;
+}
+.island-postcard h2 {
+  font:
+    760 28px/1.06 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 3px 0 7px;
+}
+.island-postcard p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  color: #46594c;
+}
+.world .postcard-links button,
+.world .postcard-layer {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-height: 28px;
+  color: #436054;
+  padding: 2px;
+  font:
+    650 11px/1.2 "DM Sans Variable",
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.postcard-links {
+  gap: 14px;
+}
+.postcard-actions {
+  margin: 8px 0 3px;
+}
+.world .postcard-actions button {
+  font:
+    700 12px/1.2 "DM Sans Variable",
+    sans-serif;
+  border-radius: 7px;
+  background: #f4edd7;
+  color: #294737;
+  border: 1px solid #cccfb7;
+  padding: 8px;
+  min-height: 36px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.world .postcard-actions button:first-child {
+  background: #234b3f;
+  color: #fff6e0;
+  border-color: #234b3f;
+  flex: 1;
+  justify-content: center;
+}
+.world .postcard-layer {
+  margin-top: 3px;
+  color: #667467;
+}
+.postcard-buildings {
+  border-top: 1px solid #dcdcc6;
+  margin-top: 9px;
+  padding-top: 5px;
+}
+.postcard-buildings summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 0;
+}
+.postcard-buildings select {
+  margin: 5px 0 9px;
+  width: 100%;
+  background: #f5f0e2;
+  border: 1px solid #cad0bc;
+  border-radius: 6px;
+  padding: 6px;
+  color: #304b3b;
+  font: inherit;
+  font-size: 12px;
+}
+.postcard-buildings h3 {
+  font:
+    720 16px/1.2 "Bricolage Grotesque Variable",
+    sans-serif;
+  margin: 4px 0;
+}
+.postcard-buildings p {
+  font-size: 12px;
+}
+@keyframes shore-arrive {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-width: 720px) {
+  .waterfront-welcome {
+    top: 115px;
+    left: 15px;
+    max-width: calc(100% - 30px);
+  }
+  .waterfront-welcome h1 {
+    font-size: 29px;
+  }
+  .waterfront-welcome p {
+    font-size: 12px;
+    max-width: 275px;
+    margin: 5px 0 7px;
+  }
+  .world.waterfront-overview header .brand {
+    font-size: 16px;
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+  .brand-type small {
+    font-size: 8px;
+  }
+  .world.waterfront-overview .world-people .island-name,
+  .world.waterfront-overview .center-anchor button {
+    font-size: 10px;
+    min-height: 22px;
+    padding: 3px 5px;
+  }
+  .island-swatch {
+    width: 6px;
+    height: 6px;
+  }
+  .island-postcard {
+    bottom: 79px;
+    left: 10px;
+    width: min(340px, calc(100% - 68px));
+    max-height: 46dvh;
+    padding: 10px 12px;
+  }
+  .island-postcard h2 {
+    font-size: 22px;
+  }
+  .world.waterfront-overview nav button {
+    min-width: 48px;
+  }
+}
+@media (max-height: 580px) {
+  .waterfront-welcome {
+    top: 62px;
+    left: 16px;
+  }
+  .waterfront-welcome h1 {
+    font-size: 24px;
+  }
+  .waterfront-welcome p {
+    display: none;
+  }
+  .world .walk-city {
+    margin-top: 5px;
+    min-height: 27px;
+    font-size: 10px;
+  }
+  .island-postcard {
+    bottom: 53px;
+    max-height: calc(100% - 115px);
+    width: 280px;
+  }
+  .world.waterfront-overview .field-guide {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waterfront-welcome,
+  .island-postcard {
+    animation: none;
+  }
+}
+
+.world .orbit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #46594c;
+  margin: 12px 0 4px;
+}
+.world .orbit-controls button {
+  min-height: 34px;
+  width: 42px;
+  border: 1px solid #b7baa7;
+  border-radius: 8px;
+  background: #fffdf5;
+  color: #20382d;
+  box-shadow: none;
+}
+.postcard-buildings img {
+  width: 100%;
+  border-radius: 7px;
+  margin: 8px 0;
+  display: block;
+}
+.waterfront-overview .waterfront-welcome h1 {
+  font-weight: 850;
+  font-size: clamp(36px, 4.4vw, 68px);
+  color: #fff6dc;
+  -webkit-text-stroke: 4px #202b25;
+  paint-order: stroke fill;
+  text-shadow: 0 4px #202b25;
+  letter-spacing: -0.045em;
+}
+.waterfront-overview .waterfront-welcome h1 span {
+  color: #bde425;
+}
+.waterfront-overview .waterfront-welcome p {
+  max-width: 265px;
+  margin-top: 12px;
+}
+.world.waterfront-overview .walk-city,
+.world.waterfront-overview .actions .primary {
+  color: #1e2b20;
+  background: #c4e63c;
+  border: 2px solid #263221;
+  box-shadow: 0 3px #263221;
+  border-radius: 9px;
+  font-weight: 800;
+}
+.world.waterfront-overview .walk-city {
+  padding: 9px 14px;
+}
+.world.waterfront-overview .walk-city:active,
+.world.waterfront-overview .actions .primary:active {
+  translate: 0 2px;
+  box-shadow: 0 1px #263221;
+}
+.world.waterfront-overview .world-people .island-name,
+.world.waterfront-overview .center-anchor button {
+  border: 1.6px solid #243329;
+  box-shadow: 0 2px #25342b;
+  border-radius: 7px;
+}
+.world.waterfront-overview .world-people .island-name {
+  border-left: 5px solid var(--island-color);
+}
+.world.waterfront-overview .island-name .island-swatch {
+  display: none;
+}
+.world .island-postcard {
+  border: 2px solid #26342e;
+  border-top: 6px solid var(--island-color);
+  box-shadow:
+    0 4px #26342e,
+    0 12px 32px #163f4030;
+}
+.world .postcard-actions button:first-child {
+  background: color-mix(in srgb, var(--island-color) 63%, #14251f);
+  color: white;
+}
+@media (max-width: 720px) {
+  .waterfront-overview .waterfront-welcome h1 {
+    font-size: 36px;
+  }
+  .waterfront-overview .waterfront-welcome p {
+    margin: 7px 0;
+    max-width: 230px;
+  }
+  .world.waterfront-overview .walk-city {
+    padding: 6px 10px;
+  }
+}
+@media (max-height: 580px) {
+  .waterfront-overview .waterfront-welcome h1 {
+    font-size: 26px;
+  }
+}
+
+.island-portrait {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex: none;
+}
+.island-portrait.illustrated {
+  background-image: url(/island-atlas.png);
+  background-size: 300% 400%;
+  background-repeat: no-repeat;
+}
+.postcard-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 6px 0 12px;
+}
+.postcard-title h2 {
+  overflow-wrap: anywhere;
+}
+.world .postcard-title .island-portrait {
+  width: 72px;
+  height: 72px;
+}
+.sheet .island-result .island-portrait {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+@media (max-width: 720px) {
+  .world .postcard-title .island-portrait {
+    width: 44px;
+    height: 44px;
+  }
+  .island-postcard:has(.postcard-buildings[open]) .postcard-title,
+  .island-postcard:has(.postcard-buildings[open]) > p,
+  .island-postcard:has(.postcard-buildings[open]) .postcard-links,
+  .island-postcard:has(.postcard-buildings[open]) .orbit-controls {
+    display: none;
+  }
+}
+
+.country-frame {
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: var(--flag-bands, #9bada7);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+[data-flag="BE"] { --flag-bands: linear-gradient(90deg,#272725 33.3%,#ffd441 33.3% 66.6%,#cf3948 66.6%); }
+[data-flag="PL"] { --flag-bands: linear-gradient(#fff 50%,#ca244a 50%); }
+[data-flag="CA"] { --flag-bands: linear-gradient(90deg,#cb283b 25%,#fff 25% 75%,#cb283b 75%); }
+[data-flag="IN"] { --flag-bands: linear-gradient(#ef923e 33.3%,#fff 33.3% 65%,#257e49 65%); }
+[data-flag="TH"] { --flag-bands: linear-gradient(#b72840 16%,#fff 16% 32%,#263963 32% 68%,#fff 68% 84%,#b72840 84%); }
+[data-flag="US"] { --flag-bands: linear-gradient(90deg,#28395e 25%,transparent 25%),repeating-linear-gradient(#c3404c 0 3px,#fff 3px 6px); }
+[data-flag="NL"] { --flag-bands: linear-gradient(#ba3747 33.3%,#fff 33.3% 66.6%,#254d83 66.6%); }
+[data-flag="BA"] { --flag-bands: linear-gradient(45deg,#173d8c 32%,#fff 32% 36%,#f5cf47 36% 65%,#173d8c 65%); }
+.world .company-country {
+  display: inline-flex;
+  align-items: center;
+  gap: .34em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #42564d;
+}
+.company-country b { font-family: system-ui,sans-serif; font-weight: 400; }
+.country-nameplate { display: grid; justify-items: center; gap: 1px; }
+.world .country-nameplate .company-country { font-size: .81em; }
+.world.waterfront-overview .world-people .island-name,
+.world.waterfront-overview .scene > button.label:has(.country-frame) {
+  border: 1px solid #34443c;
+  padding: 4px 8px;
+}
+.sheet .island-result { position: relative; }
+.portfolio-meta a.country-source { padding: 3px 0; min-height: 24px; border-radius: 0; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .world .country-nameplate {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 3px;
+  }
+  .country-nameplate .country-text { display: none; }
+  .country-nameplate .company-country:only-child:has(:only-child.country-text) { display: none; }
+  .world .country-nameplate .company-country { font-size: 10px; }
+  .world.waterfront-overview .world-people .island-name {
+    font-size: 9px;
+    padding: 3px 5px;
+    min-height: 20px;
+  }
+  .world.waterfront-overview .open-plot::before {
+    inset: 13px;
+    background: #e6f0e0;
+    border: 1px dashed #5f806e;
+    box-shadow: 0 1px 2px #344d472e;
+  }
+  .world.waterfront-overview .open-plot svg {
+    width: 11px;
+    height: 11px;
+    color: #345647;
+  }
+}
+
+.world.waterfront-overview .field-guide {
+  left: auto;
+  right: max(24px, env(safe-area-inset-right));
+  top: 79px;
+  align-items: flex-end;
+}
+@media (max-width: 720px) {
+  .world.waterfront-overview .field-guide {
+    right: max(13px, env(safe-area-inset-right));
+    top: 64px;
+  }
+}
+@media (max-width: 600px) and (min-height: 581px) {
+  .world.waterfront-overview:has(.field-guide.expanded) .waterfront-welcome {
+    top: 225px;
+  }
+}

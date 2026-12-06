@@ -1,0 +1,257 @@
+.world-people .resident-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+.world-people .resident-pin button {
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1.5px solid #27483b;
+  border-radius: 14px 14px 14px 3px;
+  background: #fff9e8;
+  color: #27483b;
+  white-space: nowrap;
+  box-shadow: 0 2px #39574445;
+  font-size: 12px;
+}
+.neighbour-chat {
+  position: fixed;
+  inset: auto 0 max(24px, env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 28px);
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #344c3c;
+  border-radius: 19px;
+  background: #fff9ed;
+  color: #203e32;
+  box-shadow:
+    0 5px #31483a,
+    0 18px 65px #152c3445;
+}
+.neighbour-chat[open] {
+  display: flex;
+  flex-direction: column;
+  animation: neighbour-arrives 160ms ease-out;
+}
+.neighbour-chat::backdrop {
+  background: linear-gradient(0deg, #25383154, transparent 75%);
+}
+.neighbour-chat .neighbour-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 17px 12px;
+  border-bottom: 1px dashed #c7c8b0;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--coat) 22%, #fff9ed),
+    #fff9ed 72%
+  );
+}
+.neighbour-chat h2 {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.neighbour-chat .neighbour-heading p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  margin: 3px 0 0;
+}
+.neighbour-monogram {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 45px;
+  border: 2px solid #475247;
+  border-radius: 12px 12px 16px 16px;
+  background: color-mix(in srgb, var(--coat) 53%, #fff6dc);
+  color: #25382f;
+  font:
+    bold 25px Georgia,
+    serif;
+  box-shadow: inset 0 0 0 3px #fff7dd70;
+}
+.neighbour-chat button {
+  cursor: pointer;
+  min-height: 0;
+}
+.neighbour-chat .end-chat {
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  color: #254332;
+}
+.neighbour-log {
+  padding: 14px 17px 6px;
+  max-height: min(32dvh, 260px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.neighbour-log p {
+  width: fit-content;
+  max-width: 93%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.neighbour-log .neighbour-line {
+  background: #eeeede;
+  border-top-left-radius: 3px;
+}
+.neighbour-log .visitor-line {
+  margin-left: auto;
+  color: #fff8e8;
+  background: #375842;
+  border-bottom-right-radius: 3px;
+}
+.neighbour-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 17px 10px;
+}
+.neighbour-questions button {
+  color: #334f40;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 6px 10px;
+  background: #fffcf3;
+  border: 1px solid #9faf96;
+  border-radius: 15px;
+}
+.neighbour-questions button:hover,
+.neighbour-questions button:focus-visible {
+  background: #e4efd4;
+}
+.neighbour-chat form {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 14px;
+  padding: 5px 5px 5px 10px;
+  border: 1px solid #a7b39e;
+  border-radius: 12px;
+  background: white;
+}
+.neighbour-chat form:focus-within {
+  outline: 2px solid #406749;
+}
+.neighbour-chat input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: #253f31;
+  background: transparent;
+  outline: 0;
+  border: 0;
+  padding: 3px 0;
+}
+.neighbour-chat form button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #365c41;
+  border: 0;
+  border-radius: 9px;
+}
+.neighbour-chat form button:disabled {
+  background: #d3dbcc;
+  color: #52654f;
+  cursor: default;
+}
+@keyframes neighbour-arrives {
+  from {
+    transform: translateY(9px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 600px) {
+  .neighbour-chat {
+    bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  .neighbour-questions button {
+    min-height: 34px;
+  }
+}
+@media (max-height: 480px) {
+  .neighbour-chat {
+    bottom: 6px;
+    max-height: calc(100dvh - 12px);
+  }
+  .neighbour-chat .neighbour-heading {
+    padding: 6px 12px;
+  }
+  .neighbour-log {
+    max-height: 24dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neighbour-chat[open] {
+    animation: none;
+  }
+}
+
+.neighbour-chat .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 800px) {
+  .neighbour-chat {
+    left: auto;
+    right: clamp(20px, 3vw, 52px);
+    width: min(32vw, 425px);
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .neighbour-log {
+    max-height: min(24dvh, 205px);
+  }
+}
+.dialogue-line[data-writing=true] .dialogue-ink::after {
+  content:"";display:inline-block;width:.37em;height:.78em;margin-left:2px;vertical-align:-.04em;background:#577a51;
+}
+.dialogue-line button.dialogue-skip {
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  margin:0 0 0 5px;padding:2px 5px;min-height:24px;min-width:27px;line-height:1;
+  color:#31553d;background:#e6eddb;border:1px solid #b7c7ac;border-radius:6px;
+}

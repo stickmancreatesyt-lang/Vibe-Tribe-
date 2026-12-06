@@ -1,0 +1,377 @@
+.studio-mast {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 25%);
+  align-items: center;
+  gap: 8px 16px;
+  padding: clamp(16px, 3vw, 32px);
+  margin: 9px 0 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #c1e4d9;
+  color: #143e35;
+  border: 1px solid #9cbfb4;
+}
+.studio-mast > div > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.studio-mast h2 {
+  font: 800 clamp(25px, 4vw, 42px)/1 var(--heading);
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+.studio-mast p,
+.workshop-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.studio-mast img {
+  display: block;
+  width: 100%;
+  height: 126px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 2px #477f7440);
+}
+.studio-mast ol {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+  margin: 8px 0 0;
+}
+.studio-mast li {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #ffffff64;
+}
+.studio-mast li[data-current="true"] {
+  background: #25584a;
+  color: ivory;
+}
+.creation-routes,
+.brand-workshop {
+  background: #fffcf2;
+  border: 1px solid #c7d6c6;
+  border-radius: 16px;
+  margin: 12px 0;
+  padding: 16px;
+  color: #21483b;
+}
+.route-choices,
+.workshop-choices,
+.route-files {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.route-choices {
+  margin: 0.6rem 0;
+}
+.route-choices button,
+.workshop-choices button,
+.route-files a,
+.route-files button,
+.workshop-save {
+  border: 1px solid #abc9b9;
+  border-radius: 9px;
+  background: #edf2e8;
+  font-size: 13px;
+  padding: 8px 11px;
+  min-height: 40px;
+}
+.route-choices button[aria-pressed="true"],
+.workshop-choices button[aria-pressed="true"],
+.workshop-save {
+  background: #235548;
+  color: #fff8e6;
+}
+.route-body {
+  padding: 12px 15px;
+  background: #f0f3e8;
+  border-radius: 10px;
+}
+.route-body p,
+.agent-access p {
+  font-size: 14px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.route-body h4 {
+  font: 750 17px var(--heading);
+  margin: 0;
+}
+.route-url,
+.route-body pre,
+.agent-access pre,
+.agent-access code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.route-files {
+  margin-top: 10px;
+}
+.route-lock {
+  font-weight: 650;
+}
+.route-body [role="alert"] {
+  color: #92382c;
+}
+.workshop-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.workshop-heading > span {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e0ecda;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.brand-workshop h3,
+.creation-routes h3 {
+  font: 780 22px var(--heading);
+  margin: 0;
+}
+.brand-workshop figure {
+  margin: 12px 0;
+  border-radius: 12px;
+  background: #c9ebe0;
+  border: 1px solid #bbd5c8;
+  overflow: hidden;
+}
+.workshop-plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  background: radial-gradient(ellipse at 52% 30%, #edf4dc, #b3dcd4);
+}
+.brand-workshop figcaption {
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f2f5e6;
+  font-weight: 750;
+  font-size: 13px;
+}
+.brand-workshop figcaption span {
+  font-size: 11px;
+  font-weight: 500;
+}
+.brand-workshop fieldset {
+  border: 0;
+  border-top: 1px solid #d6e0d0;
+  margin: 14px 0 0;
+  padding: 9px 0 0;
+  min-width: 0;
+}
+.brand-workshop legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  font-weight: 750;
+}
+.brand-workshop legend svg {
+  width: 17px;
+}
+.brand-workshop .paint-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.paint-label input[type="color"] {
+  width: 54px;
+  height: 36px;
+  min-height: 36px;
+  cursor: pointer;
+  padding: 2px;
+}
+.workshop-pair {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+.brand-workshop select,
+.brand-workshop input {
+  max-width: 100%;
+}
+.workshop-choices button,
+.brand-workshop option {
+  text-transform: capitalize;
+}
+.sheet .route-files a:hover,
+.sheet .route-files button:hover {
+  background: #dbeedb;
+}
+@media (max-width: 560px) {
+  .studio-mast {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 4px;
+    padding: 14px;
+  }
+  .studio-mast img {
+    height: 80px;
+  }
+  .creation-routes,
+  .brand-workshop {
+    padding: 12px;
+  }
+  .route-choices button {
+    gap: 4px;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .route-choices svg {
+    width: 15px;
+  }
+  .studio-mast li {
+    font-size: 11px;
+  }
+}
+.open-plot-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+button.open-plot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f6f9cf;
+  pointer-events: auto;
+  border-radius: 50%;
+}
+button.open-plot::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: #215957;
+  border: 1.5px dashed #dcf7d9;
+  box-shadow:
+    0 3px 0 #143d40,
+    0 6px 12px #20585738;
+  border-radius: 50%;
+  transition: transform 0.16s ease;
+}
+button.open-plot svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+button.open-plot:hover::before,
+button.open-plot:focus-visible::before {
+  transform: scale(1.13);
+  background: #174b45;
+}
+button.flat-plot {
+  z-index: 15000;
+}
+.plot-request {
+  padding: 13px 16px;
+  background: #e4f1dd;
+  border: 1px solid #b7cfb4;
+  border-radius: 11px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.plot-request strong {
+  display: block;
+}
+
+.workshop-palette {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;}
+.workshop-palette button {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;min-height:44px;padding:6px;border:1px solid #a2b9a7;border-radius:10px;background:#f3f5e8;color:#284b3e;font-size:12px;text-transform:capitalize;}
+.workshop-palette button[aria-pressed="true"] {background:#225747;color:#fffcdf;box-shadow:0 2px 0 #123b32;}
+.workshop-plot {cursor:pointer;}
+.workshop-plot:focus-visible {outline:2px solid #215949;outline-offset:2px;}
+.workshop-plot:hover .empty-plot path {fill:#ffdfa5;stroke:#7c6346;}
+.empty-plot text {font:bold 9px var(--heading),sans-serif;}
+.brand-workshop textarea {width:100%;min-height:70px;resize:vertical;}
+.review-buildings article {display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #ced9c9;}
+.review-buildings article i {width:14px;height:14px;border:1px solid #526a59;border-radius:4px;margin-top:3px;flex:none;}
+.review-buildings article small {display:block;color:#50675a;}
+.review-buildings article p {margin:5px 0 0;white-space:pre-line;}
+.moderation-header {display:flex;align-items:flex-start;justify-content:space-between;gap:18px;background:#dceade;border:1px solid #b5cbb7;border-radius:16px;padding:clamp(16px,3vw,28px);color:#214738;}
+.moderation-header h2,.review-buildings h3 {margin:0;}
+.moderation-header p,.review-buildings > p {margin:7px 0 0;line-height:1.5;}
+.moderation-header > span {flex:none;background:#214c3c;color:#fffcf2;border-radius:20px;padding:5px 10px;font-weight:700;font-size:.8rem;}
+.moderation-empty {display:flex;align-items:center;gap:8px;padding:12px;color:#345c48;}
+.studio-draft small {color:#486052;}
+.review-buildings {border-radius:16px;border:1px solid #bdcdbb;background:#fffdf4;padding:16px;color:#264c3d;}
+.review-buildings .workshop-plan {display:block;width:100%;height:auto;max-height:260px;margin:12px 0;background:linear-gradient(155deg,#d9f1ed,#c1dcd3);border-radius:12px;}
+.review-buildings article {padding:10px;border-radius:8px;border-bottom:0;overflow-wrap:anywhere;}
+.review-buildings article[data-selected="true"] {background:#e6efdb;box-shadow:inset 3px 0 #39714b;}
+.review-buildings article button {min-height:32px;background:none;border:0;border-radius:3px;box-shadow:none;color:#193f30;padding:0;text-align:left;font-weight:750;}
+.portfolio-proof {margin:12px 0;}
+.portfolio-proof > div,.review-work > div {border-top:1px solid #dce2d3;padding:9px 0;overflow-wrap:anywhere;}
+.portfolio-proof dt {color:#4b6453;font-size:.8rem;font-weight:700;}
+.portfolio-proof dd {margin:4px 0 0;white-space:pre-line;}
+.review-work small {display:block;}
+@media(max-width:540px) {.moderation-header {flex-wrap:wrap;gap:8px;}}
+
+.sheet .account-roles {
+  border: 0;
+  padding: 0;
+  margin: 8px 0 24px;
+  min-width: 0;
+}
+.account-roles legend { font-weight: 750; margin-bottom: 10px; }
+.account-roles > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sheet .account-roles label { position: relative; display: flex; margin: 0; cursor: pointer; }
+.sheet .account-roles input { position: absolute; inset: 0; z-index: 1; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.account-roles label > span {
+  display: grid; align-content: start; gap: 4px;
+  width: 100%; padding: 14px 12px; border: 2px solid #cad2bd; border-radius: 12px;
+  color: #274639; background: #fcfaee; line-height: 1.25;
+}
+.account-roles svg { margin-bottom: 3px; }
+.account-roles small { font-size: 12px; font-weight: 500; }
+.account-roles input:checked + span { background: #e5f3b6; border-color: #395529; }
+.account-roles input:focus-visible + span { outline: 3px solid #126391; outline-offset: 2px; }
+.account-review-entry .row a {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 8px 14px;
+  border: 1px solid #a2b49c; border-radius: 9px; color: #254a3b; font-weight: 700;
+}
+.account-review-entry .row a.primary { color: #fff9e8; background: #244d3d; }
+@media (max-width: 480px) {
+  .account-roles > div { gap: 5px; }
+  .account-roles label > span { padding: 10px 6px; font-size: 13px; }
+  .account-roles small { font-size: 11px; }
+}
+
+.account-caption { display: none; }
+@media (min-width: 1024px) {
+  .world .actions .avatar { width: auto; padding-inline: 12px; gap: 6px; }
+  .account-caption { display: inline; }
+}

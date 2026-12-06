@@ -1,0 +1,139 @@
+.world:has(.glide-hud) > :is(header, aside, .world-people, .trailbar) {
+  visibility: hidden;
+}
+.glide-hud {
+  position: absolute;
+  z-index: 15;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(342px, calc(100% - 28px));
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #213f40;
+  color: #203e38;
+  background: #fff8e9;
+  box-shadow:
+    0 3px 0 #233f42,
+    0 9px 28px #14363540;
+}
+.glide-instrument,
+.glide-controls {
+  display: flex;
+  align-items: center;
+}
+.glide-instrument {
+  gap: 12px;
+  padding: 11px 15px;
+}
+.glide-emblem {
+  flex: none;
+  box-sizing: content-box;
+  padding: 4px;
+  background: #244e50;
+  color: #fff4ce;
+  border-radius: 12px;
+}
+.glide-destination {
+  display: grid;
+  min-width: 0;
+}
+.glide-destination span {
+  color: #55645b;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.glide-destination strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    800 22px/1.15 "Bricolage Grotesque Variable",
+    sans-serif;
+}
+.glide-altitude {
+  margin-left: auto;
+  padding-left: 12px;
+  border-left: 1px solid #cad0bc;
+  font:
+    750 22px/1.2 "DM Sans Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.glide-altitude small {
+  display: inline;
+  font-size: 13px;
+}
+.glide-controls {
+  justify-content: space-between;
+  padding: 4px 8px 4px 14px;
+  gap: 8px;
+  background: #e9eddd;
+}
+.glide-keys {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+}
+.glide-keys i {
+  font-style: normal;
+  color: #728472;
+}
+.glide-keys kbd {
+  font-size: 10px;
+  border-radius: 3px;
+  border: 1px solid #bdc9b3;
+  padding: 0 3px;
+  background: #fbfaf1;
+}
+.glide-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+  color: #204e45;
+  font:
+    750 12px "DM Sans Variable",
+    sans-serif;
+  touch-action: none;
+}
+.glide-controls button:hover,
+.glide-controls button:focus-visible {
+  background: #d5dfce;
+}
+.glide-touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .glide-touch {
+    display: flex;
+    gap: 5px;
+  }
+  .glide-controls {
+    padding: 4px 8px;
+  }
+  .glide-keys {
+    display: none;
+  }
+  .glide-touch button,
+  .glide-controls .glide-skip {
+    min-width: 46px;
+    min-height: 44px;
+  }
+  .glide-touch button {
+    background: #fcfaf0;
+    border: 1px solid #bdc9b3;
+  }
+  .glide-touch button:active {
+    background: #f9ce8b;
+  }
+}

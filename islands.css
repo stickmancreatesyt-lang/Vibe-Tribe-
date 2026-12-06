@@ -1,0 +1,500 @@
+/* Map controls use the same ink, paper and accent as the illustrated islands. */
+.world {
+  --ink: #27362e;
+  --paper: #fffdf1;
+  --lime: #b6f06b;
+  --edge: #303c35;
+  --offset: 3px 4px 0 var(--edge);
+  color: var(--ink);
+  background: #b5e0d3;
+}
+.land {
+  background: #b5e0d3 url(/sky-chart.svg) center/cover no-repeat;
+}
+.clouds {
+  opacity: 0.2;
+}
+.world header {
+  top: 20px;
+  left: 22px;
+  right: 22px;
+}
+.world-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.world .brand,
+.map-tag,
+.world .search,
+.world .actions > button,
+.room-count,
+.world nav,
+.world aside,
+.world .focusbar,
+.world .trailbar,
+.guide-tab,
+.guide-body,
+.world .demo {
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  box-shadow: var(--offset);
+}
+.world .brand {
+  padding: 10px 14px;
+  min-height: 47px;
+  gap: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font: 850 22px var(--heading);
+}
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  background: var(--lime);
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: inset -3px -3px #71a84f;
+}
+.map-tag,
+.room-count,
+.guide-tab,
+.world nav button,
+.world .actions > button,
+.world .hint {
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.map-tag,
+.room-count {
+  background: var(--paper);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.map-tag svg {
+  width: 16px;
+  height: 16px;
+}
+.room-count {
+  background: var(--ink);
+  color: #dbffb3;
+  box-shadow: none;
+  padding: 8px 10px;
+}
+.room-count i {
+  width: 7px;
+  height: 7px;
+  background: #b8f877;
+  border-radius: 100%;
+}
+.world .search {
+  width: auto;
+  position: static;
+  transform: none !important;
+  margin: 0 0 0 auto;
+  margin-right: 14px;
+  padding: 10px 13px;
+  min-height: 43px;
+  background: #f7fff7db;
+  color: var(--ink);
+  font-weight: 650;
+}
+.world .search kbd {
+  background: #eaf0e4;
+  margin-left: 16px;
+}
+.world .actions {
+  gap: 12px;
+}
+.world .actions .primary {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 12px 15px;
+}
+.world .actions .avatar {
+  width: 44px;
+  min-height: 44px;
+  background: #fbfff6;
+}
+.world header button:hover,
+.world nav button:hover,
+.world aside button:hover,
+.guide-tab:hover {
+  background: #e4f6c8;
+}
+.field-guide {
+  position: fixed;
+  top: 94px;
+  left: 23px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  z-index: 1;
+}
+.guide-tab {
+  min-height: 30px;
+  background: #f5cf79;
+  padding: 6px 10px;
+  gap: 7px;
+  z-index: 1;
+  margin-left: 8px;
+}
+.guide-tab svg {
+  width: 14px;
+  height: 14px;
+}
+.guide-body {
+  background: #fffcf0f2;
+  margin-top: -4px;
+  padding: 11px 8px 6px;
+}
+.guide-body button {
+  width: 100%;
+  min-height: 29px;
+  justify-content: flex-start;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px;
+}
+.guide-body button:hover {
+  background: #e9f3d6;
+}
+.guide-body small {
+  margin-left: auto;
+  font: 600 11px monospace;
+  padding-left: 8px;
+}
+.checkbox {
+  width: 15px;
+  height: 15px;
+  border: 1.6px solid var(--ink);
+  border-radius: 3px;
+}
+.checkbox svg {
+  width: 12px;
+  height: 12px;
+}
+.done .checkbox {
+  background: var(--lime);
+}
+.done > span:nth-child(2) {
+  text-decoration: line-through;
+}
+.collapsed .guide-body {
+  display: none;
+}
+.expanded .guide-tab svg:last-child,
+.auto .guide-tab svg:last-child {
+  transform: rotate(180deg);
+}
+.ground {
+  display: none;
+}
+.tile {
+  isolation: isolate;
+}
+.building {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  filter: drop-shadow(5px 10px 0 #4a938327);
+  transform-origin: 50% 80%;
+}
+.building:hover,
+.building:focus-visible,
+.focus .building {
+  filter: drop-shadow(6px 13px 0 #38766438);
+}
+.building img.custom {
+  inset: auto 0 -21px;
+}
+.building:active {
+  transform: scale(0.98);
+}
+.tile.quiet {
+  opacity: 0.24;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  width: 65%;
+  height: 30px;
+  left: 23%;
+  bottom: -83px;
+  background: #639e8e32;
+  filter: blur(5px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.scene > .label,
+.scene:has(.focus) > .label:not(.hidden) {
+  padding: 3px 8px 4px;
+  border: 1.6px solid var(--edge);
+  border-radius: 3px;
+  box-shadow: 1px 2px 0 var(--edge);
+  font:
+    750 12.5px/1.05 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+  background: #fffdf1;
+}
+.scene > .label.center {
+  background: var(--lime);
+  color: var(--ink);
+}
+.world nav,
+.world .focusbar {
+  padding: 4px;
+  gap: 3px;
+  bottom: 22px;
+}
+.world nav button,
+.world .focusbar button,
+.world aside button {
+  border-radius: 3px;
+  min-height: 40px;
+}
+.world nav button {
+  flex-direction: row;
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.world nav button:first-child {
+  background: #e0efca;
+}
+.world nav svg {
+  width: 18px;
+  height: 18px;
+}
+.world aside {
+  right: 23px;
+  bottom: 22px;
+  flex-direction: row;
+  padding: 3px;
+  gap: 1px;
+}
+.world aside button {
+  padding: 7px 9px;
+  min-width: 37px;
+}
+.world aside svg {
+  width: 18px;
+  height: 18px;
+}
+.world .hint {
+  left: 22px;
+  bottom: 24px;
+  box-shadow: none;
+  border: 0;
+  background: none;
+  color: #354e44;
+  padding: 3px 0;
+  text-transform: none;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.world .hint svg {
+  width: 15px;
+  height: 15px;
+}
+.hero {
+  background: #c7e4d3 url(/sky-chart.svg) center/cover;
+  border: 2px solid #33443b;
+  border-radius: 10px;
+}
+.sheet {
+  border: 2px solid #33443b;
+}
+.trailbar {
+  z-index: 2;
+}
+.hotspot {
+  border: 1.5px solid #27382e;
+  color: #27382e;
+  background: #b7f66b;
+  border-radius: 4px;
+}
+.map .path {
+  stroke: #ffeb7b;
+}
+@media (max-width: 1049px) {
+  .auto .guide-body {
+    display: none;
+  }
+  .auto .guide-tab svg:last-child {
+    transform: none;
+  }
+  .world .hint {
+    display: none;
+  }
+  .map-tag {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .world header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+  .world-id {
+    gap: 6px;
+  }
+  .world .brand {
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    gap: 7px;
+    padding: 7px 9px;
+    min-height: 39px;
+  }
+  .brand-mark {
+    width: 14px;
+    height: 14px;
+  }
+  .room-count {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    font-size: 10px;
+    padding: 5px 7px;
+    border-width: 1px;
+  }
+  .world .search {
+    width: 36px;
+    min-height: 38px;
+    justify-content: center;
+    margin-right: 1px;
+    padding: 6px;
+  }
+  .world .actions {
+    gap: 7px;
+  }
+  .world .actions .primary {
+    padding: 8px 9px;
+    font-size: 10px;
+    min-height: 38px;
+    letter-spacing: 0.015em;
+  }
+  .world .actions .avatar {
+    width: 36px;
+    min-height: 38px;
+    padding: 7px;
+  }
+  .field-guide {
+    left: auto;
+    right: 13px;
+    top: 64px;
+    align-items: flex-end;
+  }
+  .guide-tab {
+    font-size: 10px;
+    margin: 0;
+  }
+  .land {
+    background-size: cover;
+  }
+  .world nav {
+    bottom: 18px;
+    width: auto;
+    white-space: nowrap;
+  }
+  .world nav button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 11px;
+    font-size: 10px;
+  }
+  .world aside {
+    right: 14px;
+    bottom: 94px;
+    flex-direction: column;
+  }
+  .world aside button {
+    min-width: 33px;
+    min-height: 37px;
+  }
+  .scene:not(:has(.focus)) > .label {
+    font-size: 17px;
+    padding: 4px 7px;
+  }
+  .world .demo {
+    top: 98px;
+  }
+  .scene > .label.center svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.field-guide .guide-body {
+  width: 208px;
+}
+.field-guide .guide-body button {
+  min-height: 34px;
+}
+.building img {
+  animation: island-float 6.4s ease-in-out infinite;
+}
+.tile:nth-child(3n) .building img {
+  animation-delay: -2.4s;
+}
+.tile:nth-child(3n + 1) .building img {
+  animation-delay: -4s;
+}
+.tile.focus .building img,
+.building:is(:hover, :focus-visible) img {
+  animation: none;
+}
+@keyframes island-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .building img {
+    animation: none;
+  }
+}
+
+/* One shared courtyard occupies the four reserved central hexagons. */
+.tile.landmark {
+  width: 432px;
+  margin-left: -216px;
+}
+.landmark .building img {
+  animation: none;
+}
+.landmark .building:hover {
+  translate: 0 -3px;
+}
+.landmark::before {
+  width: 72%;
+  height: 55px;
+  left: 16%;
+  bottom: -160px;
+}
+.plaza-effects {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

@@ -1,0 +1,34 @@
+.mod-page {height:100dvh;overflow:auto;background:linear-gradient(160deg,#d9e9dd,#f2edda 75%);padding:0 clamp(12px,4vw,56px) 44px;color:#213d31;}
+.mod-nav,.mod-title,.mod-tabs,.mod-identity {display:flex;align-items:center;gap:10px;}
+.mod-nav {max-width:1120px;margin:auto;min-height:66px;justify-content:space-between;}
+.mod-nav a,.mod-nav button {display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;padding:8px 0;text-decoration:none;color:#305a47;}
+.sheet.mod-desk {position:static;transform:none;width:min(1120px,100%);max-height:none;margin:0 auto;overflow:visible;border:1px solid #bbcab8;}
+.sheet.mod-access {width:min(465px,100%);margin:clamp(10px,8vh,80px) auto;}
+.mod-identity {color:#496c57;font-weight:700;font-size:14px;}
+.mod-desk h1 {font:800 clamp(28px,5vw,48px)/1.07 var(--heading);margin:16px 0 7px;letter-spacing:-.045em;}
+.mod-access form {display:grid;gap:10px;margin:22px 0 14px;}
+.mod-access input {width:100%;}
+.mod-access .mod-switch {border:0;background:transparent;padding:5px 0;text-decoration:underline;}
+.mod-access .mod-enroll {display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e3efd9;color:#264e3a;border:1px solid #accca7;border-radius:10px;padding:12px 14px;text-decoration:none;font-weight:700;}
+.mod-enroll:hover,.mod-enroll:focus-visible {outline:2px solid #386445;outline-offset:2px;}
+.mod-title {justify-content:space-between;}
+.mod-title p {margin:0;}
+.mod-tabs {margin:20px 0 16px;flex-wrap:wrap;}
+.mod-tabs button[aria-pressed=true] {background:#264e3a;color:#fffcf0;}
+.mod-history {list-style:none;padding:0;}
+.mod-history li {display:grid;gap:3px;border-bottom:1px solid #d6ddcf;padding:12px 0;}
+.mod-history li span,.mod-history li small {color:#4c6553;}
+.mod-fault,.mod-notice {border-radius:8px;padding:10px 14px;}
+.mod-fault {background:#fae8d7;color:#813e24;}
+.mod-notice {background:#e3efd9;color:#284a36;}
+.mod-page .mod-nav,.mod-page .mod-tabs,.mod-page .moderation-header,.sheet .plot-request {
+  position:static;inset:auto;transform:none;pointer-events:auto;
+}
+.mod-page .mod-tabs {background:transparent;padding:0;box-shadow:none;border-radius:0;}
+.mod-page .mod-nav button {box-shadow:none;}
+.sheet .plot-request {display:block;box-shadow:none;}
+.mod-desk .moderation-header {align-items:flex-start;}
+@media(max-width:720px) {
+  .mod-desk .columns {flex-direction:column;}
+  .mod-desk .preview {max-height:none;}
+}

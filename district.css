@@ -1,0 +1,470 @@
+/* Street-level exploration keeps the world visible behind compact controls. */
+.world-canvas.island-view {
+  width: 100%;
+  height: 100%;
+  top: 0;
+}
+.world-people.island-view {
+  overflow: hidden;
+}
+.building-pin,
+.center-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.building-pin button,
+.center-anchor button {
+  transform: translate(-50%, -100%);
+  border: 1.5px solid #3c5548;
+  background: #fff8e3;
+  padding: 5px 9px;
+  min-height: 27px;
+  border-radius: 4px;
+  font-size: 10px;
+  box-shadow: 2px 3px #3c55482b;
+}
+.center-anchor button {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  font-weight: 850;
+}
+.district-ui {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+}
+.island-directory {
+  position: absolute;
+  left: 24px;
+  top: 94px;
+  width: 290px;
+  pointer-events: auto;
+}
+.directory-title {
+  width: 100%;
+  border: 1.5px solid #3c5548;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff9e5;
+  box-shadow: 3px 4px #3c554825;
+  gap: 10px;
+}
+.directory-title > span:nth-child(2) {
+  text-align: left;
+  flex: 1;
+}
+.directory-title small {
+  font-size: 7px;
+  letter-spacing: 0.13em;
+  color: #779079;
+}
+.directory-title b {
+  font: 750 16px var(--heading);
+}
+.chapter-count {
+  font-size: 10px;
+  background: #e6edcb;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.directory-body {
+  background: #fff9e9;
+  border: 1.5px solid #4a6151;
+  border-radius: 10px;
+  margin-top: 9px;
+  padding: 15px;
+  box-shadow: 4px 6px #3c554820;
+  max-height: calc(100dvh - 240px);
+  overflow: auto;
+}
+.directory-body p {
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+  color: #72816b;
+}
+.building-directory {
+  display: grid;
+  gap: 4px;
+}
+.building-directory button,
+.bridge-directory button {
+  border: 0;
+  background: transparent;
+  justify-content: flex-start;
+  padding: 7px 5px;
+  min-height: 33px;
+  font-size: 12px;
+  text-align: left;
+}
+.building-directory button:hover,
+.bridge-directory button:hover {
+  background: #e9efda;
+}
+.building-directory button > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 5px;
+  background: #edf0da;
+  color: #678163;
+  font-size: 9px;
+}
+.building-directory button > svg:last-child,
+.bridge-directory button > svg:last-child {
+  margin-left: auto;
+}
+.bridge-directory {
+  border-top: 1px solid #dce2cb;
+  margin-top: 13px;
+  padding-top: 12px;
+  display: grid;
+  gap: 3px;
+}
+.bridge-directory > small {
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  color: #788b6f;
+  margin-bottom: 5px;
+}
+.walking-status {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 156px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 8px 9px 8px 13px;
+  border: 1px solid #8a9c7c;
+  border-radius: 30px;
+  background: #fffbe8ee;
+  font-size: 11px;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px #2d544420;
+}
+.walking-status button {
+  border: 0;
+  background: transparent;
+  padding: 3px;
+  min-height: 24px;
+}
+.chapter-panel {
+  pointer-events: auto;
+  position: absolute;
+  right: 24px;
+  top: 98px;
+  bottom: 115px;
+  width: 340px;
+  border: 2px solid #3d5646;
+  box-shadow: 5px 7px #3d564628;
+  background: #fffaec;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: chapter-in 0.25s ease-out;
+}
+.chapter-top {
+  padding: 12px 17px;
+  border-bottom: 1px solid #e3e6d2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chapter-top > span {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: #809074;
+}
+.chapter-top button {
+  background: transparent;
+  min-height: 25px;
+  padding: 4px;
+  border: 0;
+}
+.chapter-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+.chapter-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #7c8b71;
+  font-weight: 750;
+}
+.chapter-place i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.chapter-panel h2 {
+  font: 750 30px/1.05 var(--heading);
+  letter-spacing: -0.045em;
+  margin: 13px 0;
+}
+.chapter-panel p {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #63735e;
+  margin: 10px 0;
+}
+.chapter-image,
+.chapter-item img {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 7px;
+  border: 1px solid #d7dfc9;
+  margin: 12px 0;
+}
+.chapter-item {
+  padding-top: 15px;
+  margin-top: 15px;
+  border-top: 1px solid #e0e4d1;
+}
+.chapter-item > small {
+  font-size: 9px;
+  color: #819173;
+  line-height: 1.5;
+}
+.chapter-item h3 {
+  font: 700 17px/1.2 var(--heading);
+  margin: 7px 0;
+}
+.chapter-actions {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+.chapter-actions button {
+  background: #e5efcf;
+  border: 1px solid #bfceb0;
+  border-radius: 7px;
+  font-size: 11px;
+  padding: 10px;
+}
+.leave-building {
+  border: 0;
+  border-radius: 0;
+  background: #f0f1df;
+  border-top: 1px solid #d4ddc4;
+  flex-shrink: 0;
+  font-size: 12px;
+  min-height: 44px;
+}
+.world:has(.district-ui) .island-view-tools {
+  left: 50%;
+  bottom: 91px;
+}
+.world:has(.district-ui) .island-view-tools .reset-view {
+  font-size: 10px;
+}
+.world:has(.district-ui) .hint {
+  display: none;
+}
+.world:has(.district-ui) .focusbar {
+  z-index: 16;
+}
+.world:has(.district-ui) .world-people.island-view .host-card {
+  bottom: 45%;
+  max-height: calc(100dvh - 230px);
+  overflow: auto;
+}
+.jump-button {
+  display: none;
+}
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .island-directory {
+    width: 245px;
+  }
+  .world:has(.district-ui) .explorer-controls {
+    bottom: 92px;
+  }
+  .world:has(.district-ui) .walking-help {
+    display: none;
+  }
+  .world:has(.district-ui) aside {
+    bottom: 22px;
+  }
+  .world:has(.district-ui) .focusbar {
+    bottom: 22px;
+    left: 20px;
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .island-directory {
+    top: 72px;
+    left: 12px;
+    width: 230px;
+  }
+  .directory-title {
+    padding: 7px 9px;
+  }
+  .directory-title b {
+    font-size: 13px;
+  }
+  .directory-title > svg {
+    width: 16px;
+  }
+  .directory-body {
+    max-height: calc(100dvh - 260px);
+  }
+  .world:has(.district-ui) .explorer-controls {
+    top: auto;
+    left: 12px;
+    bottom: 25px;
+    z-index: 18;
+  }
+  .explorer-badge {
+    box-shadow: none;
+  }
+  .explorer-badge > svg {
+    display: none;
+  }
+  .explorer-customize {
+    top: auto;
+    bottom: calc(100% + 12px);
+  }
+  .world:has(.district-ui) .focusbar {
+    left: auto;
+    right: 12px;
+    bottom: 23px;
+    transform: none;
+    max-width: calc(100vw - 125px);
+    font-size: 10px;
+  }
+  .world:has(.district-ui) .focusbar button {
+    padding: 8px 10px;
+    min-height: 40px;
+    font-size: 10px;
+  }
+  .world:has(.district-ui) .focusbar button.primary {
+    display: none;
+  }
+  .world:has(.district-ui) .island-view-tools {
+    left: auto;
+    right: 12px;
+    top: 125px;
+    bottom: auto;
+    transform: none;
+    gap: 4px;
+    padding: 4px;
+  }
+  .world:has(.district-ui) .island-view-tools > button:not(.view-switch) {
+    display: none;
+  }
+  .world:has(.district-ui) .island-view-tools span {
+    display: none;
+  }
+  .island-view-tools .view-switch {
+    font-size: 10px;
+    min-height: 32px;
+  }
+  .world:has(.district-ui) aside {
+    top: auto;
+    bottom: 23px;
+    right: 70px;
+  }
+  .world:has(.district-ui)
+    aside
+    button:not([aria-label="Zoom in"]):not([aria-label="Zoom out"]) {
+    display: none;
+  }
+  .world:has(.district-ui) aside {
+    display: none;
+  }
+  .world:has(.district-ui) .touch-walk {
+    bottom: 90px;
+    left: 24px;
+  }
+  .jump-button {
+    display: flex;
+    position: fixed;
+    right: 24px;
+    bottom: 108px;
+    border: 1.5px solid #59705b;
+    background: #fff6dbdb;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 10px;
+    box-shadow: 0 3px #59705b40;
+  }
+  .chapter-panel {
+    top: auto;
+    bottom: 205px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 38dvh;
+  }
+  .chapter-top {
+    padding: 8px 12px;
+  }
+  .chapter-scroll {
+    padding: 13px 16px;
+  }
+  .chapter-panel h2 {
+    font-size: 23px;
+  }
+  .chapter-panel p {
+    font-size: 11px;
+  }
+  .chapter-image,
+  .chapter-item img {
+    max-height: 130px;
+  }
+  .leave-building {
+    min-height: 36px;
+    font-size: 10px;
+  }
+  .walking-status {
+    bottom: 205px;
+    max-width: 90%;
+    width: max-content;
+    font-size: 10px;
+  }
+  .building-pin button {
+    font-size: 8px;
+    min-height: 24px;
+    padding: 4px 6px;
+  }
+  .world:has(.chapter-panel) .host-card,
+  .world:has(.chapter-panel) .talk-host {
+    display: none;
+  }
+  .world:has(.district-ui) .talk-host {
+    bottom: 175px;
+    right: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-panel {
+    animation: none;
+  }
+}

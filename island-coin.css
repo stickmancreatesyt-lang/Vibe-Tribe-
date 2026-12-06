@@ -1,0 +1,64 @@
+.island-coin {
+  display:inline-grid; place-items:center; flex:none; box-sizing:border-box;
+  width:3.1rem; aspect-ratio:1; border-radius:50%; padding:11%;
+  background:repeating-conic-gradient(from 6deg,#ffe6a0 0deg 4deg,#ba7b2a 5deg 7deg,#efbd59 8deg 12deg);
+  box-shadow:inset 0 0 0 1px #75441b,inset 0 0 0 3px #f8cd72,0 3px 0 #966125,0 5px 7px #58391d40;
+}
+.coin-enamel {display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff2bf;
+  background:linear-gradient(145deg,#ffffff30,transparent 50%,#20150850),var(--enamel);
+  border:1.5px solid #ffe29a;box-shadow:0 0 0 1px #7f541d,inset 0 0 0 1px #0003;}
+.coin-enamel > svg {width:66%;height:66%;filter:drop-shadow(0 1px 0 #563d25);}
+.coin-enamel b {font:800 .85em/1 var(--heading,sans-serif);letter-spacing:-.04em;}
+.passport-coin[data-owned=true] .coin-enamel {color:#fff0b6;}
+.guide-coin-button .coin-enamel b {font-size:8px;}
+.island-coin[data-owned=false] {background:#e2dace;box-shadow:inset 0 0 0 1.5px #aa9b89;}
+.island-coin[data-owned=false] .coin-enamel {border:1px dashed #a59787;background:#efe9de;box-shadow:none;color:#8c8176;}
+.island-coin[data-owned=false] svg {filter:none;}
+button.guide-coin-button,.world button.guide-coin-button {
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:37px;
+  padding:5px 10px;margin:6px 0 0;background:#fff0c3;border:1px solid #c99d52;border-radius:9px;
+  color:#533a1a;font:700 12px/1.2 var(--body,sans-serif);cursor:pointer;
+}
+.guide-coin-button .island-coin {width:22px;height:22px;padding:3px;box-shadow:inset 0 0 0 1px #9d6828,0 1.5px 0 #956029;}
+.guide-coin-button > svg {margin-left:auto;}
+button.guide-coin-button[aria-disabled=true] {cursor:default;background:#f4f0df;}
+.coin-catch {position:fixed;z-index:21000;inset:auto 0 max(16vh,85px);width:min(240px,78vw);margin:auto;
+  color:#fff4d2;text-align:center;pointer-events:none;line-height:1.2;isolation:isolate;}
+.coin-catch-stage {position:relative;width:220px;max-width:100%;height:115px;margin:auto;}
+.coin-palm {position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 1px #331e2d33);}
+.coin-flight {position:absolute;left:44%;top:30%;width:38px;height:38px;perspective:300px;}
+.coin-flight .island-coin {width:100%;height:100%;padding:4px;}
+.catch-glint {position:absolute;left:62%;top:29%;color:#fff3ac;font-size:18px;text-shadow:0 0 4px #ab722a;}
+.coin-receipt {display:inline-flex;align-items:center;flex-direction:column;gap:4px;padding:10px 18px;
+  background:#253e36;border:1px solid #d8b676;border-radius:14px;box-shadow:0 4px 12px #152f3738;}
+.coin-receipt strong {font:750 16px/1.15 var(--heading,sans-serif);}
+.coin-receipt span {display:flex;align-items:center;gap:4px;color:#f5d893;font-size:12px;}
+.passport-book .passport-coin {gap:5px;padding:9px 2px;}
+.passport-coin .island-coin {width:min(58px,82%);padding:5px;}
+@media(prefers-reduced-motion:no-preference) {
+  .coin-catch[data-quiet=false] .coin-flight {animation:coin-arc 1s both;}
+  .coin-catch[data-quiet=false] .coin-flight .island-coin {animation:coin-turn 1s both;}
+  .coin-catch[data-quiet=false] .coin-palm {animation:coin-reach 1.12s both;}
+  .coin-catch[data-quiet=false] .catch-glint {animation:coin-glint 1.3s both;}
+  .coin-catch[data-quiet=false] .coin-receipt {animation:coin-caption .25s .9s both;}
+  @keyframes coin-arc {
+    0% {transform:translate(-65px,12px) scale(.45);animation-timing-function:ease-out;}
+    44% {transform:translate(-19px,-60px) scale(1.12);animation-timing-function:ease-in;}
+    83% {transform:translate(0,4px) scale(.92);}
+    94% {transform:translateY(-3px);}
+    100% {transform:none;}
+  }
+  @keyframes coin-turn {from{transform:rotate(-28deg) rotateX(-690deg);} to{transform:rotate(0) rotateX(0);}}
+  @keyframes coin-reach {0%{transform:translate(30px,24px) rotate(12deg);opacity:0;}40%,75%{transform:none;opacity:1;}84%{transform:translateY(4px) rotate(3deg);}100%{transform:none;}}
+  @keyframes coin-glint {0%,74%,100%{opacity:0;transform:scale(.5);}86%{opacity:1;transform:scale(1.3);}}
+  @keyframes coin-caption {from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+}
+.plaza-coin-guide {position:absolute;z-index:8;bottom:max(19vh,100px);left:50%;transform:translateX(-50%);width:230px;padding:12px 15px;color:#234538;background:#fffae9;border:1.5px solid #506a54;border-radius:13px;box-shadow:0 4px 0 #354f4933;}
+.neighbour-chat .guide-coin-button {width:calc(100% - 28px);margin:0 14px 6px;}
+.passport-coin .coin-enamel b {font-size:16px;}
+@media (max-width:480px) {
+  .passport-tabs {flex-wrap:wrap;gap:3px;}
+  .passport-tabs button {padding-inline:7px;min-height:36px;}
+  .passport-toolbar button.passport-close {min-width:38px;min-height:36px;padding:5px;flex:none;}
+  .passport-close span {display:none;}
+}

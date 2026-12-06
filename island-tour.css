@@ -1,0 +1,223 @@
+.waterfront-welcome-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.world .tour-launch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  min-height: 38px;
+  color: #203e35;
+  background: #fff9e9;
+  border: 2px solid #283d32;
+  border-radius: 9px;
+  box-shadow: 0 3px #283d32;
+  font:
+    700 13px var(--heading),
+    sans-serif;
+}
+.world .tour-launch:hover {
+  background: #fff0c7;
+}
+.world .tour-launch:focus-visible,
+.island-tour-card button:focus-visible {
+  outline: 3px solid #ca7916;
+  outline-offset: 3px;
+}
+.island-tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  isolation: isolate;
+}
+.island-tour-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 #fffae8);
+}
+.island-tour-leader path {
+  fill: none;
+  stroke: #294b3d;
+  stroke-width: 2.5;
+}
+.island-tour-leader circle {
+  fill: #eac05a;
+  stroke: #294b3d;
+  stroke-width: 2;
+}
+.world .tour-highlight {
+  outline: 3px solid #ffe080;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #304b3bae;
+}
+.island-tour-card {
+  box-sizing: border-box;
+  position: absolute;
+  left: 12px;
+  top: 75px;
+  width: min(307px, calc(100% - 24px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  pointer-events: auto;
+  background: #fff9e9;
+  color: #203e35;
+  border: 2px solid #284839;
+  border-radius: 15px;
+  box-shadow:
+    0 5px 0 #264637,
+    0 12px 28px #193c342f;
+  padding: 13px 16px 11px;
+  font:
+    500 14px/1.48 "DM Sans Variable",
+    sans-serif;
+  animation: tour-in 0.18s ease-out;
+}
+.island-tour-card:focus {
+  outline: none;
+}
+.island-tour-card {
+  pointer-events: none;
+}
+.island-tour-card button {
+  pointer-events: auto;
+}
+.tour-top,
+.tour-top span,
+.tour-transport,
+.tour-transport button {
+  display: flex;
+  align-items: center;
+}
+.tour-top {
+  gap: 9px;
+  color: #476551;
+  font-weight: 700;
+  font-size: 12px;
+}
+.tour-top span:first-child {
+  margin-right: auto;
+  gap: 7px;
+}
+.tour-top button,
+.tour-transport button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  justify-content: center;
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+}
+.tour-top button:hover,
+.tour-transport button:hover {
+  background: #e7ead7;
+}
+.island-tour-card h2 {
+  font:
+    800 25px/1.1 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 6px 0 7px;
+}
+.island-tour-card p {
+  margin: 0 0 14px;
+}
+.tour-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #dbe1c9;
+  overflow: hidden;
+}
+.tour-track i {
+  display: block;
+  height: 100%;
+  background: #699546;
+  transition: width 0.25s ease;
+}
+.tour-transport {
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+}
+.tour-transport .tour-play {
+  gap: 7px;
+  font:
+    700 12px "DM Sans Variable",
+    sans-serif;
+  padding: 4px 9px;
+}
+.tour-transport button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 640px) {
+  .island-tour-card {
+    width: min(350px, calc(100% - 86px));
+    padding: 7px 13px;
+    font-size: 13px;
+    line-height: 1.36;
+  }
+  .island-tour-card h2 {
+    font-size: 22px;
+    margin: 2px 0 5px;
+  }
+  .island-tour-card p {
+    margin-bottom: 8px;
+  }
+  .tour-transport button,
+  .tour-top button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .world .tour-launch {
+    padding: 6px 9px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 651px) and (max-height: 540px) {
+  .island-tour-card {
+    width: min(40vw, 380px);
+    max-height: calc(100dvh - 164px);
+    pointer-events: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .island-tour-card h2 {
+    font-size: 21px;
+    margin: 2px 0 4px;
+  }
+  .island-tour-card p {
+    margin-bottom: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island-tour-card {
+    animation: none;
+  }
+  .tour-track i {
+    transition: none;
+  }
+}
